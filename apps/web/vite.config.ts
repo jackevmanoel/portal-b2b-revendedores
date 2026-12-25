@@ -1,4 +1,9 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-export default defineConfig({ plugins: [react()] });
+// VITE_BASE_PATH é definido no workflow do GitHub Pages
+// (/portal-b2b-revendedores/); localmente a base continua "/".
+export default defineConfig({
+  plugins: [react()],
+  base: process.env.VITE_BASE_PATH ?? "/"
+});
