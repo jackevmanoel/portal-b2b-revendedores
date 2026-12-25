@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { demoApi } from "./demoApi";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3333";
+/** Demo online estática (GitHub Pages): dados fictícios no navegador. */
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 type Role = "RESELLER" | "ADMIN";
 type View =
@@ -122,6 +125,7 @@ function formatPhone(value: string) {
 }
 
 async function api<T>(path: string, session: Session | null, options: RequestInit = {}): Promise<T> {
+  if (DEMO_MODE) return demoApi<T>(path, session, options);
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
@@ -537,7 +541,7 @@ export default function App() {
                 <p className="muted">
                   {isAdmin
                     ? "Preço de tabela exibido para administração."
-                    : `Preço calculado no servidor pela tabela ${cart?.priceTable.name ?? ""} (${cart?.priceTable.discountPercent ?? 0}% de desconto).`}
+                    : `Preço calculado ${DEMO_MODE ? "pelas regras da demonstração" : "no servidor"} pela tabela ${cart?.priceTable.name ?? ""} (${cart?.priceTable.discountPercent ?? 0}% de desconto).`}
                 </p>
               </div>
             </div>
