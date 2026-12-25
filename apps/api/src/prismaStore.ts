@@ -1,8 +1,14 @@
 import { PrismaClient } from "@prisma/client";
-import type { Order, OrderStatus } from "./domain.js";
+import type { Product as PrismaProduct } from "@prisma/client";
+import type { Order, OrderStatus, Product } from "./domain.js";
 import type { Store } from "./store.js";
 
 const prisma = new PrismaClient();
+
+/** Prisma devolve badge como string | null; o domínio usa badge opcional. */
+function mapProduct(product: PrismaProduct): Product {
+  return { ...product, badge: product.badge ?? undefined };
+}
 
 function mapOrder(order: any): Order {
   return {
@@ -31,10 +37,14 @@ export class PrismaStore implements Store {
     return prisma.priceTable.findUnique({ where: { id } });
   }
   async listProducts() {
-    return prisma.product.findMany({ where: { active: true }, orderBy: { name: "asc" } });
+    const products = await prisma.product.findMany({
+      where: { active: true }, orderBy: { name: "asc" }
+    });
+    return products.map(mapProduct);
   }
   async getProduct(id: string) {
-    return prisma.product.findUnique({ where: { id } });
+    const product = await prisma.product.findUnique({ where: { id } });
+    return product ? mapProduct(product) : null;
   }
   async getCart(userId: string) {
     const items = await prisma.cartItem.findMany({ where: { userId } });
