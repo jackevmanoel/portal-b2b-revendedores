@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  RESELLER
+  ADMIN
+}
+
+enum OrderStatus {
+  SENT
+  APPROVED
+  SEPARATING
+  INVOICED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model PriceTable {
+  id              String     @id
+  name            String
+  discountPercent Int
+  resellers       Reseller[]
+}
+
+model Reseller {
+  id                String     @id
+  cnpj              String     @unique
+  companyName       String
+  city              String
+  state             String
+  address           String
+  consultantName    String
+  priceTableId      String
+  priceTable        PriceTable @relation(fields: [priceTableId], references: [id])
+  paymentTermDays   Int
+  minimumOrderCents Int
+  active            Boolean    @default(true)
+  users             User[]
+  orders            Order[]
+}
+
+model User {
+  id           String     @id
+  cnpj         String     @unique
+  passwordHash String
+  role         Role
+  resellerId   String?
+  reseller     Reseller?  @relation(fields: [resellerId], references: [id])
+}
+
+model Product {
+  id              String      @id
+  sku             String      @unique
+  name            String
+  category        String
+  description     String
+  badge           String?
+  basePriceCents  Int
+  stock           Int
+  minimumQuantity Int         @default(1)
+  active          Boolean     @default(true)
+  cartItems       CartItem[]
+  orderItems      OrderItem[]
+}
+
+model CartItem {
+  // Chave da sessão: admin ou sessão demo do revendedor.
+  userId    String
+  productId String
+  quantity  Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@id([userId, productId])
+}
+
+model Order {
+  id              String      @id
+  code            String      @unique
+  resellerId      String
+  reseller        Reseller    @relation(fields: [resellerId], references: [id])
+  status          OrderStatus @default(SENT)
+  contactName     String
+  contactPhone    String
+  tableTotalCents Int
+  subtotalCents   Int
+  discountCents   Int
+  freightCents    Int
+  totalCents      Int
+  paymentMethod   String
+  paymentLabel    String
+  paymentDiscountPercent Int
+  deliveryMethod  String
+  deliveryLabel   String
+  paymentTermDays Int
+  deliveryAddress String
+  note            String      @default("")
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String
+  sku            String
+  name           String
+  category       String
+  quantity       Int
+  baseUnitPriceCents Int
+  unitPriceCents Int
+  totalCents     Int
+  order          Order   @relation(fields: [orderId], references: [id])
+  product        Product @relation(fields: [productId], references: [id])
+}
