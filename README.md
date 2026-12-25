@@ -2,7 +2,28 @@
 
 Portal B2B para revendedores com preço diferenciado, prazo, frete, pedidos e painel administrativo.
 
+## ▶ Demo online
+
+**https://jackevmanoel.github.io/portal-b2b-revendedores/**
+
+Abra e use, sem instalar nada. Acesso fictício já preenchido na tela de login:
+
+| Perfil | Acesso fictício |
+| --- | --- |
+| Revendedor | CNPJ `11.111.111/0001-11`, responsável e telefone de demonstração, sem senha |
+| Admin | CNPJ `22.222.222/0001-22`, senha `admin1234` |
+
+A demo pública é estática (GitHub Pages): as mesmas regras de negócio da API rodam no navegador com dados fictícios, e carrinho e pedidos ficam salvos no seu navegador. Rodando localmente, o mesmo front fala com a API Node/Fastify de verdade (veja "Como rodar").
+
 Projeto de portfólio com **dados 100% fictícios**. A marca Rota Livre, as empresas, os produtos, os preços, os percentuais e as pessoas foram criados para esta demonstração. O projeto é inspirado apenas no fluxo genérico de um portal B2B de revendedores, sem dado, marca, código, texto, layout específico ou regra confidencial de nenhuma empresa real.
+
+| Home do revendedor | Pedido agrupado por categoria |
+| --- | --- |
+| ![Home do revendedor](docs/prints/home-desktop.png) | ![Pedido agrupado](docs/prints/pedido-desktop.png) |
+
+| Catálogo mobile | Pagamento e entrega mobile |
+| --- | --- |
+| ![Catálogo mobile](docs/prints/catalogo-mobile.png) | ![Pagamento e entrega mobile](docs/prints/pagamento-mobile.png) |
 
 ## Problema
 
@@ -184,7 +205,7 @@ Os testes cobrem desconto por tabela, desconto por quantidade, desconto por cond
 
 - **Entregue:** fluxo completo do revendedor, pedido agrupado, pagamento e entrega simulados, áreas de apoio, admin de pedidos e seed
 - **Próxima evolução:** tabelas de preço editáveis, reserva de estoque, auditoria e dashboard admin
-- **Publicação:** deploy demo e vídeo curto somente após revisão visual
+- **Publicação:** demo online no GitHub Pages em https://jackevmanoel.github.io/portal-b2b-revendedores/
 
 ## Fora do escopo
 
